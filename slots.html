@@ -4,15 +4,17 @@
 <head>
 <title>Appointment Availability | KukuLove Nail Spa</title>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-<meta name="description" content="Explore appointment information and availability at KukuLove Nail Spa." />
-<meta name="keywords" content="KukuLove Nail Spa, appointment availability" />
+<meta name="description" content="Explore a sample weekly appointment schedule, choose a preferred date and time, and plan your next visit to KukuLove Nail Spa." />
+<meta name="keywords" content="KukuLove Nail Spa, appointment availability, manicure appointments, nail salon Kuala Lumpur, booking schedule" />
 <meta name="author" content="KukuLove Nail Spa" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <link rel="stylesheet" type="text/css" href="css/style.css" />
+<link rel="stylesheet" type="text/css" href="css/aisya-pages.css" />
 </head>
-<body>
+<body class="slots-page">
 <div id="wrapper">
 <div id="header">
-<div id="logo"><a href="index.html"><img src="images/kukulovelogo.png" alt="KukuLove Nail Spa logo" /></a></div>
+<div id="logo"><a href="index.html"><span class="slots-wordmark">KukuLove<span>NAIL SPA</span></span><img class="slots-logo" src="images/kukulovelogo.png" alt="KukuLove Nail Spa logo" /></a></div>
 <div id="header-info"><p>PLAZA KL TRADERS SQUARE</p><p>KUALA LUMPUR</p></div>
 </div>
 <div id="navigation">
@@ -26,39 +28,78 @@
 <li><a href="contact.html">Contact</a></li>
 </ul>
 </div>
-<div id="hero">
-<div class="hero-image"><img src="images/appointment.jpg" alt="Salon appointment preparation" /></div>
-<div class="hero-content">
-<p class="eyebrow">PLAN YOUR VISIT</p>
-<h1>Appointment Availability</h1>
-<p>Find out about appointment arrangements before planning your next visit to KukuLove Nail Spa.</p>
-<a href="bookslot.html" class="button">BOOK AN APPOINTMENT</a>
+<div class="slots-hero">
+    <img src="images/slots-banner.jpg" alt="Illustrative luxury nail salon interior with manicure chairs and warm lighting" />
+    <div class="slots-hero-panel">
+        <h1>A little time for you.</h1>
+        <span class="slots-hero-rule"></span>
+        <p>Explore appointment times</p>
+        <a class="slots-hero-link" href="#slot-schedule">PLAN YOUR VISIT &#8594;</a>
+    </div>
 </div>
+<div id="slot-schedule" class="slots-main">
+    <div class="slots-side">
+        <img class="slots-visit-photo" src="images/slots-visit.jpg" alt="Natural manicured nails, cuticle oil and hand cream" />
+        <h2>Plan your visit</h2>
+        <p>Explore the sample schedule, choose your preferred date and time, then continue to the appointment enquiry form.</p>
+        <div class="slots-picker js-only">
+            <label for="slots-date">Preferred date</label>
+            <input id="slots-date" name="preferred-date" type="text" value="" />
+        </div>
+        <div class="slots-summary js-only" id="slots-summary" aria-live="polite">
+            <p class="slots-label">Selected time</p>
+            <div class="slots-summary-box">
+                <span class="slots-summary-icon" aria-hidden="true">&#9719;</span>
+                <div><strong id="slots-summary-date">Choose a date</strong><span id="slots-summary-time">Choose a time from the schedule.</span></div>
+            </div>
+            <p id="slots-status" class="slots-status"></p>
+        </div>
+        <a class="button slots-book" href="bookslot.html" id="slots-book">Book an Appointment</a>
+        <p class="slots-transfer-note">Enter your preferred date and time in the booking form. An enquiry is not a confirmed appointment.</p>
+        <noscript><p>JavaScript is required to choose individual times. The sample schedule is shown on this page; contact the salon to confirm availability.</p></noscript>
+    </div>
+    <div class="slots-calendar">
+        <div class="slots-schedule-heading">
+            <div><h2>This week at a glance</h2><p>Choose a preferred time for your manicure, pedicure or nail art visit.</p></div>
+            <div class="slots-week-buttons js-only"><button id="slots-prev" type="button" aria-label="Previous week">&#8249;</button><button id="slots-next" type="button" aria-label="Next week">&#8250;</button></div>
+        </div>
+        <div class="slots-week-meta">
+            <span id="slots-week-label" class="js-only" aria-live="polite"></span>
+            <button type="button" id="slots-today" class="slots-today js-only">This week</button>
+        </div>
+        <p class="slots-disclaimer">Sample schedule &#8226; Malaysia time (MYT) &#8226; Confirm availability with the salon.</p>
+        <div class="slots-table-scroll" tabindex="0" role="region" aria-label="Weekly appointment schedule; scroll horizontally if needed">
+            <table class="slots-table" id="slots-table">
+                <caption class="slots-sr-only">Sample weekly appointment times in Malaysia time</caption>
+                <thead><tr><th scope="col">Day</th><th scope="col">Morning</th><th scope="col">Afternoon</th><th scope="col">Evening</th></tr></thead>
+                <tbody id="slots-days">
+                    <tr><th scope="row">Mon &#8211; Sat</th><td>10:00 AM &#8211; 1:00 PM</td><td>2:00 PM &#8211; 5:00 PM</td><td>6:00 PM &#8211; 7:00 PM</td></tr>
+                    <tr><th scope="row">Sunday</th><td>11:00 AM &#8211; 2:00 PM</td><td>3:00 PM &#8211; 6:00 PM</td><td>Not offered</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="slots-key js-only"><span><i class="slots-key-available"></i> Request a time</span><span><i class="slots-key-selected"></i> Selected</span><span><i class="slots-key-unavailable"></i> Past / Not offered</span></div>
+        <p class="slots-confirmation">Appointment requests are subject to salon confirmation. Displayed times are illustrative, not live booking availability.</p>
+    </div>
 </div>
-<div id="schedule">
-<div class="section-heading">
-<p class="eyebrow">APPOINTMENT INFORMATION</p>
-<h2>Availability Schedule</h2>
-<p>Contact the salon to check the latest available appointment times.</p>
-</div>
-<div class="schedule-container">
-<table class="schedule-table">
-<tr><th>Day</th><th>Morning</th><th>Afternoon</th><th>Evening</th></tr>
-<tr><td>Monday - Friday</td><td>10:00 AM - 1:00 PM</td><td>2:00 PM - 5:00 PM</td><td>6:00 PM - 7:00 PM</td></tr>
-<tr><td>Saturday</td><td>10:00 AM - 1:00 PM</td><td>2:00 PM - 5:00 PM</td><td>6:00 PM - 7:00 PM</td></tr>
-<tr><td>Sunday</td><td>11:00 AM - 2:00 PM</td><td>3:00 PM - 6:00 PM</td><td>Closed</td></tr>
-</table>
-</div>
+<div class="slots-before">
+    <h2>Before your visit</h2>
+    <div class="slots-before-grid">
+        <div><h3>Find your inspiration</h3><p>Explore our nail art portfolio and pick a look to share with your nail artist.</p><a href="gallery.html">Browse the gallery &#8594;</a></div>
+        <div><h3>Prepare your nails</h3><p>Read our simple nail care tips before your next manicure or pedicure.</p><a href="tips.html">Read nail care tips &#8594;</a></div>
+        <div><h3>Know before you go</h3><p>Check the salon policies or contact the salon to confirm your preferred appointment.</p><a href="policies.html">Salon policies &#8594;</a> <a href="contact.html">Contact us &#8594;</a></div>
+    </div>
+    <p class="slots-image-credit">Salon and nail care imagery: AI-generated illustrations for this educational website.</p>
 </div>
 <div id="footer">
 <div class="footer-main">
-<div class="footer-brand"><img src="images/kukulovelogo.png" alt="KukuLove Nail Spa logo" /><p>Beauty in every little detail.</p></div>
+<div class="footer-brand"><span class="slots-wordmark">KukuLove<span>NAIL SPA</span></span><img class="slots-logo" src="images/kukulovelogo.png" alt="KukuLove Nail Spa logo" /><p>Beauty in every little detail.</p></div>
 <div class="footer-column"><h3>EXPLORE</h3><a href="about.html">About Us</a><a href="artist.html">Our Team</a><a href="gallery.html">Gallery</a><a href="feedback.html">Reviews &amp; Feedback</a></div>
 <div class="footer-column"><h3>SERVICES</h3><a href="manicure.html">Manicure</a><a href="pedicure.html">Pedicure</a><a href="extensions.html">Extensions</a><a href="nailart.html">Nail Art</a></div>
 <div class="footer-column"><h3>FOLLOW US</h3><a href="https://www.instagram.com/kukulovemalaysia/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@kukulove.malaysia" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/p/KukuLove-Nail-Spa-61581637905682/" target="_blank" rel="noopener">Facebook</a></div>
 </div>
 <div class="footer-bottom">
-<p>&copy; 2026 KukuLove Nail Spa. All rights reserved.</p>
+<p>&#169; 2026 KukuLove Nail Spa. All rights reserved.</p>
 <p>Plaza KL Traders Square, Kuala Lumpur</p>
 <p>This website is not the official website of KukuLove Nail Spa. It was developed for learning XHTML and CSS.</p>
 <p>Recommended browser: Google Chrome | Recommended resolution: 1366 x 768</p>
@@ -67,6 +108,7 @@
 </div>
 </div>
 </div>
-<script src="js/script.js"></script>
+<script type="text/javascript" src="js/script.js"></script>
+<script type="text/javascript" src="js/slots.js"></script>
 </body>
 </html>
