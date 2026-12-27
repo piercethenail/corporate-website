@@ -16,7 +16,9 @@ document.addEventListener("DOMContentLoaded", function () {
         button.addEventListener("click", function (event) {
             var dropdown = button.closest(".dropdown");
             if (dropdown) {
+                event.preventDefault();
                 dropdown.classList.toggle("active");
+                button.setAttribute("aria-expanded", String(dropdown.classList.contains("active")));
             }
         });
     });
@@ -25,6 +27,8 @@ document.addEventListener("DOMContentLoaded", function () {
         document.querySelectorAll(".dropdown.active").forEach(function (dropdown) {
             if (!dropdown.contains(event.target)) {
                 dropdown.classList.remove("active");
+                var toggle = dropdown.querySelector(".dropdown-toggle");
+                if (toggle) { toggle.setAttribute("aria-expanded", "false"); }
             }
         });
     });
@@ -181,5 +185,37 @@ document.addEventListener("DOMContentLoaded", function () {
             });
             document.addEventListener("keydown", handleEscape);
         });
+    });
+});
+// Remove retired artist links from older group pages and display group photo fallbacks.
+document.addEventListener("DOMContentLoaded", function () {
+    var oldArtistLinks = document.querySelectorAll('#navigation a[href="artist.html"], #footer a[href="artist.html"]');
+    oldArtistLinks.forEach(function (link) {
+        if (link.closest("#navigation")) {
+            var item = link.closest("li");
+            var menu = item.parentNode;
+            var dropdown = menu.parentNode;
+            if (dropdown.classList.contains("dropdown")) {
+                var aboutLink = dropdown.querySelector('a[href="about.html"]');
+                if (aboutLink) {
+                    aboutLink.classList.remove("dropdown-toggle");
+                    var direct = aboutLink.cloneNode(true);
+                    dropdown.replaceChild(direct, aboutLink);
+                    dropdown.classList.remove("dropdown");
+                    menu.remove();
+                    return;
+                }
+            }
+            item.remove();
+        } else {
+            link.remove();
+        }
+    });
+    document.querySelectorAll(".am-member-photo img").forEach(function (photo) {
+        function displayPhoto() {
+            if (photo.naturalWidth > 0) { photo.classList.add("am-loaded"); }
+        }
+        photo.addEventListener("load", displayPhoto);
+        if (photo.complete) { displayPhoto(); }
     });
 });
