@@ -1227,16 +1227,17 @@ h1, h2, h3, h4, .footer-brand h2 {
         width: 100%;
     }
 }
-/* Ammiera: styles only for Home, About, Contact and Group. */
-.am-page {font-size:15px;}
-.am-page h1,.am-page h2,.am-page h3 {color:#684A4C;}
-.am-page h1 {font-size:clamp(40px,5vw,76px);line-height:1.06;margin:0 0 22px;}
-.am-page h2 {font-size:clamp(29px,3.1vw,43px);line-height:1.18;margin-bottom:18px;}
-.am-page h3 {font-size:23px;line-height:1.25;margin-bottom:10px;}
-.am-page p {margin-bottom:14px;}
-.am-page button {cursor:pointer;font-family:inherit;}
-.am-page a:focus-visible,.am-page button:focus-visible {outline:3px solid #A77972;outline-offset:3px;}
-.am-page #header-info p,.am-page #footer p {margin-bottom:5px;}
+
+/* Ammiera: page content only; shared styles above are unchanged. */
+
+.am-content {font-size:15px;}
+.am-content h1,.am-content h2,.am-content h3 {color:#684A4C;}
+.am-content h1 {font-size:clamp(40px,5vw,76px);line-height:1.06;margin:0 0 22px;}
+.am-content h2 {font-size:clamp(29px,3.1vw,43px);line-height:1.18;margin-bottom:18px;}
+.am-content h3 {font-size:23px;line-height:1.25;margin-bottom:10px;}
+.am-content p {margin-bottom:14px;}
+.am-content button {cursor:pointer;font-family:inherit;}
+.am-content a:focus-visible,.am-content button:focus-visible {outline:3px solid #A77972;outline-offset:3px;}
 .am-announcement {text-align:center;background:#E9DAD4;padding:9px 15px;font-size:12px;font-weight:600;}
 .am-announcement span {margin:0 9px;}
 .am-announcement a {text-decoration:underline;}
@@ -1302,11 +1303,11 @@ h1, h2, h3, h4, .footer-brand h2 {
 .am-member-photo {height:240px;position:relative;display:grid;place-items:center;background:#D5A49C;color:#684A4C;font-family:Fraunces,serif;font-size:48px;}
 .am-member-photo img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden;}
 .am-member-photo img.am-loaded {visibility:visible;}
-.am-page .group-member {transition:transform .25s,box-shadow .25s;}
-.am-page .group-member:hover {transform:translateY(-4px);box-shadow:0 8px 20px #684a4c20;}
-.am-page .am-member-tasks {padding:10px 5px 0;border-top:1px solid #D5A49C;}
-.am-page .section-heading h1 {font-size:clamp(36px,4vw,58px);}
-.am-page .project-details-table {width:100%;}
+.am-content .group-member {transition:transform .25s,box-shadow .25s;}
+.am-content .group-member:hover {transform:translateY(-4px);box-shadow:0 8px 20px #684a4c20;}
+.am-content .am-member-tasks {padding:10px 5px 0;border-top:1px solid #D5A49C;}
+.am-content .section-heading h1 {font-size:clamp(36px,4vw,58px);}
+.am-content .project-details-table {width:100%;}
 @media(max-width:800px){
  .am-home-hero,.am-split,.am-contact-layout {grid-template-columns:1fr;}
  .am-hero-copy {padding:45px 8%;}
@@ -1325,9 +1326,8 @@ h1, h2, h3, h4, .footer-brand h2 {
  .am-experience img,.am-about-photos img {height:300px;}
  .am-contact-panel,.am-map-panel {padding:18px;}
  .am-map-panel iframe {height:300px;}
- .am-page .group-member h3 {font-size:19px;}
+ .am-content .group-member h3 {font-size:19px;}
 }
-@media(prefers-reduced-motion:reduce){.am-page * {transition:none!important;scroll-behavior:auto!important;}}
-/* Keep the shared footer legible and allow tapped dropdowns to stay open. */
-.am-page #footer .footer-column h3 {color:#D5A49C;font-family:Karla,sans-serif;font-size:10px;}
-#navigation ul li.dropdown.active > ul {display:flex;}
+@media(prefers-reduced-motion:reduce){.am-content * {transition:none!important;scroll-behavior:auto!important;}}
+.am-content .am-visual-note {margin-top:12px;text-align:center;}
+.am-content .am-slide-controls {bottom:18px;}
