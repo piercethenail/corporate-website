@@ -1331,3 +1331,19 @@ h1, h2, h3, h4, .footer-brand h2 {
 @media(prefers-reduced-motion:reduce){.am-content * {transition:none!important;scroll-behavior:auto!important;}}
 .am-content .am-visual-note {margin-top:12px;text-align:center;}
 .am-content .am-slide-controls {bottom:18px;}
+
+
+/* Consistent text wordmark on all 16 page headers. */
+#header #logo .header-wordmark {
+    display: inline-block;
+    color: #684A4C;
+    font: 400 33px/1.05 "Fraunces", Georgia, serif;
+    letter-spacing: -1px;
+    text-align: center;
+}
+#header #logo .header-wordmark span {
+    display: block;
+    font: 600 10px/2 "Karla", Arial, sans-serif;
+    letter-spacing: 3px;
+    text-align: center;
+}
