@@ -4,27 +4,172 @@
 <head>
 <title>Customer Feedback | KukuLove Nail Spa</title>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="Share your feedback and suggestions about the KukuLove Nail Spa experience." />
 <meta name="keywords" content="KukuLove Nail Spa, customer feedback, review" />
 <meta name="author" content="KukuLove Nail Spa" />
 <link rel="stylesheet" type="text/css" href="css/style.css" />
 
 <style>
-#customer-gallery{padding:60px 8%;background:#fbf7f2}
-#customer-gallery .gallery-heading{text-align:center;margin:0 auto 28px}
-#customer-gallery .feedback-photo-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;max-width:1100px;margin:0 auto}
-#customer-gallery .feedback-photo-grid img{display:block;width:100%;height:230px;object-fit:cover;border-radius:12px;cursor:pointer;box-shadow:0 5px 18px rgba(60,35,20,.12);transition:transform .2s ease}
-#customer-gallery .feedback-photo-grid img:hover{transform:translateY(-4px)}
-#feedback-lightbox{display:none;position:fixed;z-index:99999;inset:0;background:rgba(0,0,0,.88);align-items:center;justify-content:center;padding:55px 20px}
-#feedback-lightbox.open{display:flex}
-#feedback-lightbox img{max-width:min(92vw,1000px);max-height:82vh;object-fit:contain;border-radius:10px}
-#feedback-lightbox .close-lightbox{position:absolute;top:14px;right:25px;border:0;background:transparent;color:#fff;font-size:42px;line-height:1;cursor:pointer}
-@media(max-width:800px){#customer-gallery .feedback-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#customer-gallery .feedback-photo-grid img{height:190px}}
-@media(max-width:460px){#customer-gallery .feedback-photo-grid{gap:10px}#customer-gallery .feedback-photo-grid img{height:150px}}
+/* Shared KukuLove announcement strip across every page. */
+#wrapper > .kl-announcement {
+    box-sizing: border-box;
+    width: 100%;
+    overflow: hidden;
+    background: #4d393d;
+    color: #fff4e8;
+    border-bottom: 1px solid #b99081;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+.kl-announcement-track {
+    display: flex;
+    width: max-content;
+    animation: kl-announcement-scroll 29s linear infinite;
+    will-change: transform;
+}
+.kl-announcement-copy {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    flex: 0 0 auto;
+    min-width: 100vw;
+    box-sizing: border-box;
+    white-space: nowrap;
+    gap: 40px;
+    padding: 11px 20px;
+}
+.kl-announcement-copy .kl-announcement-divider {
+    color: #e3b9a5;
+    font-size: 12px;
+    letter-spacing: 0;
+}
+@keyframes kl-announcement-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+.kl-announcement:hover .kl-announcement-track,
+.kl-announcement:focus .kl-announcement-track,
+.kl-announcement:focus-within .kl-announcement-track {
+    animation-play-state: paused;
+}
+.kl-announcement:focus-visible {
+    outline: 2px solid #e3b9a5;
+    outline-offset: -3px;
+}
+@media (max-width: 600px) {
+    .kl-announcement-copy { gap: 26px; padding: 10px 13px; }
+    #wrapper > .kl-announcement { font-size: 10px; letter-spacing: 1.1px; }
+    .kl-announcement-track { animation-duration: 24s; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .kl-announcement-track { animation: none; width: 100%; will-change: auto; }
+    .kl-announcement-copy { min-width: 0; width: 100%; flex-wrap: wrap; gap: 8px 15px; white-space: normal; text-align: center; }
+    .kl-announcement-copy[aria-hidden="true"] { display: none; }
+}
+
+
+/* Customer review cards: preserve the full original images. */
+#customer-gallery {
+    padding: 72px clamp(20px, 6vw, 90px) 82px;
+    background: #fbf7f2;
+}
+#customer-gallery .gallery-heading { text-align: center; max-width: 680px; margin: 0 auto 36px; }
+#customer-gallery .gallery-heading h2 { margin: 8px 0 14px; }
+#customer-gallery .feedback-photo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+    max-width: 1120px;
+    margin: 0 auto;
+    align-items: start;
+}
+#customer-gallery .feedback-card {
+    display: block;
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 6px;
+    border: 1px solid #e2d4cd;
+    border-radius: 14px;
+    background: #fffdf9;
+    box-shadow: 0 5px 18px rgba(77,57,61,.08);
+    cursor: zoom-in;
+    transition: transform .22s ease, box-shadow .22s ease;
+}
+#customer-gallery .feedback-photo-grid .feedback-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 722 / 1280;
+    object-fit: contain;
+    background: #302119;
+    border-radius: 9px;
+}
+@media (hover:hover) {
+    #customer-gallery .feedback-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 24px rgba(77,57,61,.16);
+    }
+}
+#customer-gallery .feedback-card:focus-visible { outline: 2px solid #a77972; outline-offset: 4px; }
+
+#feedback-lightbox {
+    display: none;
+    position: fixed;
+    z-index: 99999;
+    inset: 0;
+    box-sizing: border-box;
+    background: rgba(29,21,22,.92);
+    align-items: center;
+    justify-content: center;
+    padding: 52px 18px 20px;
+}
+#feedback-lightbox.open { display: flex; }
+#feedback-lightbox img { max-width: min(92vw, 1000px); max-height: 84vh; width: auto; height: auto; object-fit: contain; border-radius: 8px; }
+#feedback-lightbox .close-lightbox {
+    position: absolute; top: 12px; right: 16px; border: 1px solid rgba(255,255,255,.5);
+    background: rgba(0,0,0,.25); color: #fff; border-radius: 50%;
+    width: 40px; height: 40px; font-size: 28px; line-height: 1;
+    padding: 0; cursor: pointer;
+}
+@media(max-width: 950px) {
+    #customer-gallery .feedback-photo-grid { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+}
+@media(max-width: 700px) {
+    #customer-gallery { padding: 48px 16px 56px; }
+    #customer-gallery .gallery-heading { margin-bottom: 24px; }
+    #customer-gallery .feedback-photo-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+    #customer-gallery .feedback-card { padding: 4px; border-radius: 10px; }
+    #customer-gallery .feedback-photo-grid .feedback-card img { border-radius: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #customer-gallery .feedback-card { transition: none; }
+}
 </style>
 </head>
 <body>
 <div id="wrapper">
+<div class="kl-announcement" tabindex="0" aria-label="KukuLove announcements">
+    <div class="kl-announcement-track">
+        <div class="kl-announcement-copy">
+            <span>Your feedback matters to us</span><span class="kl-announcement-divider" aria-hidden="true">&#10022;</span>
+            <span>Share your nail spa experience</span><span class="kl-announcement-divider" aria-hidden="true">&#10022;</span>
+            <span>Help us understand what you love</span><span class="kl-announcement-divider" aria-hidden="true">&#10022;</span>
+        </div>
+        <div class="kl-announcement-copy" aria-hidden="true">
+            <span>Your feedback matters to us</span><span class="kl-announcement-divider" aria-hidden="true">&#10022;</span>
+            <span>Share your nail spa experience</span><span class="kl-announcement-divider" aria-hidden="true">&#10022;</span>
+            <span>Help us understand what you love</span><span class="kl-announcement-divider" aria-hidden="true">&#10022;</span>
+        </div>
+    </div>
+</div>
+
 <div id="header">
 <div id="logo"><a href="index.html"><img class="header-outline-logo" src="images/kukulove-outline.png" alt="KukuLove Nail Spa" /></a></div>
 <div id="header-info"><p>PLAZA KL TRADERS SQUARE</p><p>KUALA LUMPUR</p></div>
@@ -54,39 +199,44 @@
   <div class="gallery-heading">
     <p class="eyebrow">REAL NAILS, REAL LOVE</p>
     <h2>Customer Nail Feedback</h2>
-    <p>Take a closer look at our customers' nail designs. Click any photo to enlarge.</p>
+    <p>Read our customer reviews and explore their nail designs. Click any image to enlarge.</p>
   </div>
   <div class="feedback-photo-grid">
-    <img src="images/kuku1.jpeg" alt="Customer nail design 1" loading="lazy" onclick="openFeedbackPhoto(this.src)" />
-    <img src="images/kuku2.jpeg" alt="Customer nail design 2" loading="lazy" onclick="openFeedbackPhoto(this.src)" />
-    <img src="images/kuku3.jpeg" alt="Customer nail design 3" loading="lazy" onclick="openFeedbackPhoto(this.src)" />
-    <img src="images/kuku4.jpeg" alt="Customer nail design 4" loading="lazy" onclick="openFeedbackPhoto(this.src)" />
-    <img src="images/kuku5.jpeg" alt="Customer nail design 5" loading="lazy" onclick="openFeedbackPhoto(this.src)" />
-    <img src="images/kuku6.jpeg" alt="Customer nail design 6" loading="lazy" onclick="openFeedbackPhoto(this.src)" />
-    <img src="images/kuku7.jpeg" alt="Customer nail design 7" loading="lazy" onclick="openFeedbackPhoto(this.src)" />
-    <img src="images/kuku8.jpeg" alt="Customer nail design 8" loading="lazy" onclick="openFeedbackPhoto(this.src)" />
-    <img src="images/kuku9.jpeg" alt="Customer nail design 9" loading="lazy" onclick="openFeedbackPhoto(this.src)" />
-    <img src="images/kuku10.jpeg" alt="Customer nail design 10" loading="lazy" onclick="openFeedbackPhoto(this.src)" />
-    <img src="images/kuku11.jpeg" alt="Customer nail design 11" loading="lazy" onclick="openFeedbackPhoto(this.src)" />
-    <img src="images/kuku12.jpeg" alt="Customer nail design 12" loading="lazy" onclick="openFeedbackPhoto(this.src)" />
+    <button type="button" class="feedback-card" aria-label="Enlarge customer review 1" onclick="openFeedbackPhoto(this.firstElementChild.src, this)"><img src="images/kuku1.jpeg" alt="Customer nail review 1" loading="lazy" decoding="async" /></button>
+    <button type="button" class="feedback-card" aria-label="Enlarge customer review 2" onclick="openFeedbackPhoto(this.firstElementChild.src, this)"><img src="images/kuku2.jpeg" alt="Customer nail review 2" loading="lazy" decoding="async" /></button>
+    <button type="button" class="feedback-card" aria-label="Enlarge customer review 3" onclick="openFeedbackPhoto(this.firstElementChild.src, this)"><img src="images/kuku3.jpeg" alt="Customer nail review 3" loading="lazy" decoding="async" /></button>
+    <button type="button" class="feedback-card" aria-label="Enlarge customer review 4" onclick="openFeedbackPhoto(this.firstElementChild.src, this)"><img src="images/kuku4.jpeg" alt="Customer nail review 4" loading="lazy" decoding="async" /></button>
+    <button type="button" class="feedback-card" aria-label="Enlarge customer review 5" onclick="openFeedbackPhoto(this.firstElementChild.src, this)"><img src="images/kuku5.jpeg" alt="Customer nail review 5" loading="lazy" decoding="async" /></button>
+    <button type="button" class="feedback-card" aria-label="Enlarge customer review 6" onclick="openFeedbackPhoto(this.firstElementChild.src, this)"><img src="images/kuku6.jpeg" alt="Customer nail review 6" loading="lazy" decoding="async" /></button>
+    <button type="button" class="feedback-card" aria-label="Enlarge customer review 7" onclick="openFeedbackPhoto(this.firstElementChild.src, this)"><img src="images/kuku7.jpeg" alt="Customer nail review 7" loading="lazy" decoding="async" /></button>
+    <button type="button" class="feedback-card" aria-label="Enlarge customer review 8" onclick="openFeedbackPhoto(this.firstElementChild.src, this)"><img src="images/kuku8.jpeg" alt="Customer nail review 8" loading="lazy" decoding="async" /></button>
+    <button type="button" class="feedback-card" aria-label="Enlarge customer review 9" onclick="openFeedbackPhoto(this.firstElementChild.src, this)"><img src="images/kuku9.jpeg" alt="Customer nail review 9" loading="lazy" decoding="async" /></button>
+    <button type="button" class="feedback-card" aria-label="Enlarge customer review 10" onclick="openFeedbackPhoto(this.firstElementChild.src, this)"><img src="images/kuku10.jpeg" alt="Customer nail review 10" loading="lazy" decoding="async" /></button>
+    <button type="button" class="feedback-card" aria-label="Enlarge customer review 11" onclick="openFeedbackPhoto(this.firstElementChild.src, this)"><img src="images/kuku11.jpeg" alt="Customer nail review 11" loading="lazy" decoding="async" /></button>
+    <button type="button" class="feedback-card" aria-label="Enlarge customer review 12" onclick="openFeedbackPhoto(this.firstElementChild.src, this)"><img src="images/kuku12.jpeg" alt="Customer nail review 12" loading="lazy" decoding="async" /></button>
   </div>
 </div>
 <div id="feedback-lightbox" role="dialog" aria-modal="true" aria-label="Enlarged customer nail photo" onclick="closeFeedbackPhoto()">
-  <button type="button" class="close-lightbox" aria-label="Close" onclick="closeFeedbackPhoto()">&times;</button>
+  <button type="button" class="close-lightbox" aria-label="Close" onclick="event.stopPropagation(); closeFeedbackPhoto()">&times;</button>
   <img id="feedback-lightbox-image" src="" alt="Enlarged customer nail design" onclick="event.stopPropagation()" />
 </div>
 <script>
-function openFeedbackPhoto(src){
+var feedbackTrigger = null;
+function openFeedbackPhoto(src, trigger){
+  feedbackTrigger = trigger || null;
   var box=document.getElementById('feedback-lightbox');
   document.getElementById('feedback-lightbox-image').src=src;
   box.classList.add('open');
   document.body.style.overflow='hidden';
+  box.querySelector('.close-lightbox').focus();
 }
 function closeFeedbackPhoto(){
   var box=document.getElementById('feedback-lightbox');
+  if (!box.classList.contains('open')) return;
   box.classList.remove('open');
   document.getElementById('feedback-lightbox-image').src='';
   document.body.style.overflow='';
+  if(feedbackTrigger){feedbackTrigger.focus(); feedbackTrigger=null;}
 }
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeFeedbackPhoto();}});
 </script>
