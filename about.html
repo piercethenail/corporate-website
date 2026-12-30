@@ -11,6 +11,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <link rel="stylesheet" type="text/css" href="css/kukulove-announcements.css?v=1" />
 <link rel="stylesheet" type="text/css" href="css/kukulove-cursor.css?v=2" />
+<style type="text/css">
+/* Match the service cards below without changing other sections. */
+.am-about .am-care-grid > div {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 170px;
+    padding: 23px;
+    box-sizing: border-box;
+    background: #F0E5E1;
+}
+.am-about .am-care-grid > div h3 { font-size: 22px; }
+@media (max-width: 480px) {
+    .am-about .am-care-grid > div { min-height: 0; }
+}
+</style>
 </head>
 <body class="am-page am-about">
 <div id="wrapper">
@@ -75,7 +91,7 @@
         <h2>Nail Care for Every Woman</h2>
         <p>Every customer has a different reason for visiting a nail spa. Our services make room for different preferences, routines and occasions.</p>
     </div>
-    <div class="am-story-grid">
+    <div class="am-story-grid am-care-grid">
         <div><h3>Everyday Self-Care</h3><p>A manicure or pedicure is a simple way to look after your hands and feet, even when you prefer a natural, understated look.</p></div>
         <div><h3>Muslimah-Friendly Options</h3><p>Our women-only salon and selection of henna and halal polish options give customers more choices when planning their nail care.</p></div>
         <div><h3>Special Occasions</h3><p>Browse nail art inspiration and enquire about extensions for celebrations, weddings or a new look.</p></div>
