@@ -8,6 +8,49 @@
 <meta name="keywords" content="KukuLove Nail Spa, FAQ, questions" />
 <meta name="author" content="KukuLove Nail Spa" />
 <link rel="stylesheet" type="text/css" href="css/style.css" />
+<style type="text/css">
+/* FAQ page additions */
+#faqcontent { padding: 55px 6%; }
+.faq-category { margin: 35px 0; }
+.faq-category h2 { margin-bottom: 18px; }
+.faq-container { max-width: 1000px; margin: 0 auto; }
+.faq-item {
+    margin: 12px 0;
+    border: 1px solid #e8dfe2;
+    border-radius: 10px;
+    background: #fff;
+    overflow: hidden;
+}
+.faq-item summary {
+    cursor: pointer;
+    list-style: none;
+    position: relative;
+    padding: 18px 52px 18px 20px;
+    font-weight: bold;
+    color: #49363e;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary:after {
+    content: "+";
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 24px;
+    font-weight: normal;
+}
+.faq-item[open] summary:after { content: "−"; }
+.faq-item[open] summary { border-bottom: 1px solid #eee5e8; }
+.faq-answer { padding: 16px 20px 18px; }
+.faq-answer p { margin: 0; line-height: 1.7; }
+.faq-contact { text-align: center; margin: 45px auto 10px; }
+.faq-contact p { margin-bottom: 18px; }
+@media screen and (max-width: 600px) {
+    #faqcontent { padding: 35px 5%; }
+    .faq-item summary { padding: 15px 44px 15px 15px; }
+    .faq-answer { padding: 14px 15px 16px; }
+}
+</style>
 </head>
 <body>
 <div id="wrapper">
@@ -26,6 +69,7 @@
 <li><a href="contact.html">Contact</a></li>
 </ul>
 </div>
+
 <div id="hero">
 <div class="hero-image"><img src="images/FAQ 3.webp" alt="Nail care and salon services" /></div>
 <div class="hero-content">
@@ -35,24 +79,131 @@
 <a href="#faqcontent" class="button">FIND YOUR ANSWERS</a>
 </div>
 </div>
+
 <div id="faqcontent">
 <div class="section-heading">
 <p class="eyebrow">COMMON QUESTIONS</p>
 <h2>How Can We Help?</h2>
+<p>Choose a question to read the answer. Click it again to close.</p>
 </div>
+
 <div class="faq-container">
-<div class="faq-item"><h3>1. Do I need to make an appointment before visiting?</h3><p>Making an appointment in advance is recommended so that you can check availability and plan your visit.</p></div>
-<div class="faq-item"><h3>2. How can I make an appointment?</h3><p>You can submit an appointment enquiry through the booking form on this website or contact the salon directly.</p></div>
-<div class="faq-item"><h3>3. What services can I enquire about?</h3><p>You can explore manicure and henna, pedicure and foot spa, nail enhancements and extensions, and nail removals. For a particular nail art design, enquire with the salon.</p></div>
-<div class="faq-item"><h3>4. Can I request a specific nail design?</h3><p>You may enquire about a preferred nail design by sharing a reference image with the salon during your booking.</p></div>
-<div class="faq-item"><h3>5. Where is KukuLove Nail Spa located?</h3><p>KukuLove Nail Spa is located at Plaza KL Traders Square, Kuala Lumpur. Visit the Contact page for location information.</p></div>
-<div class="faq-item"><h3>6. How long does a nail appointment take?</h3><p>The time depends on the service you choose. A simple manicure may take less time than gel extensions or detailed nail art. You can ask the salon for an estimated duration when making an appointment.</p></div>
-<div class="faq-item"><h3>7. Can I bring my own nail design picture?</h3><p>Yes. You can show the nail artist a reference picture to explain the colour, shape or design you would like. The final result will depend on the design and the available service.</p></div>
-<div class="faq-item"><h3>8. What should I do before my appointment?</h3><p>Arrive on time and let the team know if you currently have gel polish or extensions. It is also helpful to prepare your preferred design before your visit.</p></div>
-<div class="faq-item"><h3>9. How can I take care of my nails after treatment?</h3><p>Keep your hands and feet moisturised, avoid picking or peeling off polish, and follow the aftercare advice given by the nail artist.</p></div>
-<div class="faq-item"><h3>10. Can I ask for a specific nail colour or shape?</h3><p>Yes. You can discuss your preferred colour and nail shape with the nail artist before the service begins.</p></div>
+<div class="faq-category">
+<h2>General Information</h2>
+<details class="faq-item">
+<summary>1. Where is KukuLove Nail Spa located?</summary>
+<div class="faq-answer"><p>KukuLove Nail Spa is located at Plaza KL Traders Square, Kuala Lumpur. Visit the Contact page for location information.</p></div>
+</details>
+<details class="faq-item">
+<summary>2. What services does KukuLove Nail Spa offer?</summary>
+<div class="faq-answer"><p>You can explore manicure and henna, pedicure and foot spa, nail enhancements and extensions, nail art, and nail removals. Please contact the salon if you need help choosing a service.</p></div>
+</details>
+<details class="faq-item">
+<summary>3. Can I request a specific nail design?</summary>
+<div class="faq-answer"><p>Yes. You can share a reference picture with the salon or show it to the nail artist during your visit. The final result will depend on the design and the available service.</p></div>
+</details>
+<details class="faq-item">
+<summary>4. How can I ask about service prices?</summary>
+<div class="faq-answer"><p>Check the relevant service page on this website for the listed prices. If you are unsure which service or add-on you need, contact the salon before booking.</p></div>
+</details>
+</div>
+
+<div class="faq-category">
+<h2>Services</h2>
+<details class="faq-item">
+<summary>5. What is the difference between regular polish and gel polish?</summary>
+<div class="faq-answer"><p>Regular polish is a traditional nail colour, while gel polish is cured under a nail lamp as part of the application process. Ask the nail artist which option is suitable for your nails and preferred finish.</p></div>
+</details>
+<details class="faq-item">
+<summary>6. Does KukuLove offer halal polish?</summary>
+<div class="faq-answer"><p>Halal polish options are listed on the manicure and pedicure service pages. If you have specific requirements, please ask the salon about the product brand, ingredients, certification and product information before your appointment. Do not assume that every product has the same properties.</p></div>
+</details>
+<details class="faq-item">
+<summary>7. What is henna for nails?</summary>
+<div class="faq-answer"><p>Henna is used to create colour or decorative designs on the nails. You can discuss your preferred design and the finish you want with the nail artist before the service begins.</p></div>
+</details>
+<details class="faq-item">
+<summary>8. What are nail extensions?</summary>
+<div class="faq-answer"><p>Nail extensions add length to the natural nails. Different options and shapes may be available, so visit the Nail Enhancements &amp; Extensions page or contact the salon to discuss which service suits your preferred length and style.</p></div>
+</details>
+<details class="faq-item">
+<summary>9. Can I choose the shape and length of my nail extensions?</summary>
+<div class="faq-answer"><p>You can discuss your preferred shape and length with the nail artist. Bring a reference picture if you have a particular style in mind. The final choice may depend on your natural nails and the selected service.</p></div>
+</details>
+<details class="faq-item">
+<summary>10. What is an infill for nail extensions?</summary>
+<div class="faq-answer"><p>An infill is a maintenance service for existing extensions as the natural nails grow. The nail artist will check the condition of the extensions and advise whether an infill or another service is more suitable.</p></div>
+</details>
+<details class="faq-item">
+<summary>11. Can I remove my gel polish or extensions at the salon?</summary>
+<div class="faq-answer"><p>Yes. Visit the Nail Removals page to explore the available removal services. Let the salon know what product you currently have on your nails so the team can advise you on the appropriate service.</p></div>
+</details>
+<details class="faq-item">
+<summary>12. Should I peel or remove my gel polish or extensions myself?</summary>
+<div class="faq-answer"><p>Avoid peeling, pulling or forcing product off your nails, as this may damage the natural nail surface. Ask the salon about a suitable removal service instead.</p></div>
+</details>
+</div>
+
+<div class="faq-category">
+<h2>Appointments</h2>
+<details class="faq-item">
+<summary>13. Do I need to make an appointment before visiting?</summary>
+<div class="faq-answer"><p>Making an appointment in advance is recommended so that you can check availability and plan your visit.</p></div>
+</details>
+<details class="faq-item">
+<summary>14. How can I make an appointment?</summary>
+<div class="faq-answer"><p>You can submit an appointment enquiry through the booking form on this website or contact the salon directly.</p></div>
+</details>
+<details class="faq-item">
+<summary>15. What should I prepare before my appointment?</summary>
+<div class="faq-answer"><p>Prepare a reference picture if you have a preferred design, colour or nail shape. Also, let the salon know if you currently have gel polish, henna or nail extensions that may need attention.</p></div>
+</details>
+<details class="faq-item">
+<summary>16. What happens if I arrive late?</summary>
+<div class="faq-answer"><p>Please contact the salon as soon as possible if you expect to be late. The team can advise whether your appointment can still be accommodated.</p></div>
+</details>
+<details class="faq-item">
+<summary>17. How long does a nail appointment take?</summary>
+<div class="faq-answer"><p>The duration depends on the service you choose. A simple manicure may take less time than gel extensions or detailed nail art. Ask the salon for an estimated duration when making your appointment.</p></div>
+</details>
+<details class="faq-item">
+<summary>18. Can I change or cancel my appointment?</summary>
+<div class="faq-answer"><p>If you need to change or cancel your appointment, contact the salon as early as possible. Please check the Salon Policies page for the applicable booking terms.</p></div>
+</details>
+</div>
+
+<div class="faq-category">
+<h2>Nail Care</h2>
+<details class="faq-item">
+<summary>19. How can I take care of my nails after treatment?</summary>
+<div class="faq-answer"><p>Keep your hands and feet moisturised, avoid picking or peeling off polish, and follow the aftercare advice given by the nail artist.</p></div>
+</details>
+<details class="faq-item">
+<summary>20. How should I care for nail extensions?</summary>
+<div class="faq-answer"><p>Avoid using your nails as tools, do not pull or pick at the extensions, and keep the surrounding skin moisturised. Contact the salon if an extension becomes loose, cracked or uncomfortable.</p></div>
+</details>
+<details class="faq-item">
+<summary>21. How often should I maintain my nail extensions?</summary>
+<div class="faq-answer"><p>Maintenance timing depends on your nail growth, the condition of the extensions and your daily activities. Ask your nail artist when you should return for an infill or a check.</p></div>
+</details>
+<details class="faq-item">
+<summary>22. What should I do if my nail polish chips?</summary>
+<div class="faq-answer"><p>Avoid peeling the remaining polish. Contact the salon to ask whether a repair or removal service is recommended for your nails.</p></div>
+</details>
+<details class="faq-item">
+<summary>23. Can I still have a nail treatment if my nails are damaged?</summary>
+<div class="faq-answer"><p>Tell the nail artist about any nail damage, pain or irritation before the service. The salon can advise whether it is appropriate to proceed or whether you should wait and seek professional advice.</p></div>
+</details>
+</div>
+
+<div class="faq-contact">
+<h2>Still Have Questions?</h2>
+<p>Contact KukuLove Nail Spa for further enquiries about services or appointments.</p>
+<a href="contact.html" class="button">CONTACT US</a>
 </div>
 </div>
+</div>
+
 <div id="footer">
 <div class="footer-main">
 <div class="footer-brand"><a class="footer-signature" href="index.html"><img class="footer-outline-logo" src="images/kukulove-outline.png" alt="KukuLove Nail Spa" /></a><p>Love at Every Touch.</p></div>
@@ -69,6 +220,6 @@
 </div>
 </div>
 </div>
-<script src="js/script.js"></script>
+<script src="js/script.js" type="text/javascript"></script>
 </body>
 </html>
