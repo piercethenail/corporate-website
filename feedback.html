@@ -8,25 +8,23 @@
 <meta name="keywords" content="KukuLove Nail Spa, customer feedback, review" />
 <meta name="author" content="KukuLove Nail Spa" />
 <link rel="stylesheet" type="text/css" href="css/style.css" />
-<link rel="stylesheet" type="text/css" href="css/kukulove-announcements.css?v=1" />
-<link rel="stylesheet" type="text/css" href="css/kukulove-cursor.css?v=2" />
+
+<style>
+#customer-gallery{padding:60px 8%;background:#fbf7f2}
+#customer-gallery .gallery-heading{text-align:center;margin:0 auto 28px}
+#customer-gallery .feedback-photo-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;max-width:1100px;margin:0 auto}
+#customer-gallery .feedback-photo-grid img{display:block;width:100%;height:230px;object-fit:cover;border-radius:12px;cursor:pointer;box-shadow:0 5px 18px rgba(60,35,20,.12);transition:transform .2s ease}
+#customer-gallery .feedback-photo-grid img:hover{transform:translateY(-4px)}
+#feedback-lightbox{display:none;position:fixed;z-index:99999;inset:0;background:rgba(0,0,0,.88);align-items:center;justify-content:center;padding:55px 20px}
+#feedback-lightbox.open{display:flex}
+#feedback-lightbox img{max-width:min(92vw,1000px);max-height:82vh;object-fit:contain;border-radius:10px}
+#feedback-lightbox .close-lightbox{position:absolute;top:14px;right:25px;border:0;background:transparent;color:#fff;font-size:42px;line-height:1;cursor:pointer}
+@media(max-width:800px){#customer-gallery .feedback-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#customer-gallery .feedback-photo-grid img{height:190px}}
+@media(max-width:460px){#customer-gallery .feedback-photo-grid{gap:10px}#customer-gallery .feedback-photo-grid img{height:150px}}
+</style>
 </head>
 <body>
 <div id="wrapper">
-<div class="kl-announcement" tabindex="0" aria-label="KukuLove announcements">
-    <div class="kl-announcement-track">
-        <div class="kl-announcement-copy">
-            <span>Your feedback matters to us</span><span class="kl-announcement-divider" aria-hidden="true">&#10022;</span>
-            <span>Share your nail spa experience</span><span class="kl-announcement-divider" aria-hidden="true">&#10022;</span>
-            <span>Help us understand what you love</span><span class="kl-announcement-divider" aria-hidden="true">&#10022;</span>
-        </div>
-        <div class="kl-announcement-copy" aria-hidden="true">
-            <span>Your feedback matters to us</span><span class="kl-announcement-divider" aria-hidden="true">&#10022;</span>
-            <span>Share your nail spa experience</span><span class="kl-announcement-divider" aria-hidden="true">&#10022;</span>
-            <span>Help us understand what you love</span><span class="kl-announcement-divider" aria-hidden="true">&#10022;</span>
-        </div>
-    </div>
-</div>
 <div id="header">
 <div id="logo"><a href="index.html"><img class="header-outline-logo" src="images/kukulove-outline.png" alt="KukuLove Nail Spa" /></a></div>
 <div id="header-info"><p>PLAZA KL TRADERS SQUARE</p><p>KUALA LUMPUR</p></div>
@@ -35,7 +33,7 @@
 <ul>
 <li><a href="index.html">Home</a></li>
 <li><a href="about.html">About Us</a></li>
-<li class="dropdown"><a href="manicure.html" class="dropdown-toggle">Services</a><ul><li><a href="manicure.html">Manicure &amp; Henna</a></li><li><a href="pedicure.html">Pedicure &amp; Foot Spa</a></li><li><a href="extensions.html">Nail Enhancements &amp; Extensions</a></li><li><a href="nailart.html">Nail Art</a></li><li><a href="removals.html">Nail Removals</a></li><li><a href="tips.html">Nail Care Tips</a></li><li><a href="policies.html">Salon Policies</a></li></ul></li>
+<li class="dropdown"><a href="manicure.html" class="dropdown-toggle">Services</a><ul><li><a href="manicure.html">Manicure</a></li><li><a href="pedicure.html">Pedicure &amp; Nail Spa</a></li><li><a href="extensions.html">Gel Extensions</a></li><li><a href="nailart.html">Nail Art</a></li><li><a href="presson.html">Press-On Nails</a></li><li><a href="tips.html">Nail Care Tips</a></li><li><a href="policies.html">Salon Policies</a></li></ul></li>
 <li><a href="gallery.html">Gallery</a></li>
 <li class="dropdown"><a href="slots.html" class="dropdown-toggle">Appointments</a><ul><li><a href="slots.html">Availability</a></li><li><a href="bookslot.html">Book an Appointment</a></li></ul></li>
 <li><a href="faq.html">FAQ</a></li>
@@ -51,6 +49,47 @@
 <a href="#feedbackform" class="button">SHARE YOUR FEEDBACK</a>
 </div>
 </div>
+
+<div id="customer-gallery">
+  <div class="gallery-heading">
+    <p class="eyebrow">REAL NAILS, REAL LOVE</p>
+    <h2>Customer Nail Feedback</h2>
+    <p>Take a closer look at our customers' nail designs. Click any photo to enlarge.</p>
+  </div>
+  <div class="feedback-photo-grid">
+    <img src="images/kuku1.jpeg" alt="Customer nail design 1" loading="lazy" onclick="openFeedbackPhoto(this.src)" />
+    <img src="images/kuku2.jpeg" alt="Customer nail design 2" loading="lazy" onclick="openFeedbackPhoto(this.src)" />
+    <img src="images/kuku3.jpeg" alt="Customer nail design 3" loading="lazy" onclick="openFeedbackPhoto(this.src)" />
+    <img src="images/kuku4.jpeg" alt="Customer nail design 4" loading="lazy" onclick="openFeedbackPhoto(this.src)" />
+    <img src="images/kuku5.jpeg" alt="Customer nail design 5" loading="lazy" onclick="openFeedbackPhoto(this.src)" />
+    <img src="images/kuku6.jpeg" alt="Customer nail design 6" loading="lazy" onclick="openFeedbackPhoto(this.src)" />
+    <img src="images/kuku7.jpeg" alt="Customer nail design 7" loading="lazy" onclick="openFeedbackPhoto(this.src)" />
+    <img src="images/kuku8.jpeg" alt="Customer nail design 8" loading="lazy" onclick="openFeedbackPhoto(this.src)" />
+    <img src="images/kuku9.jpeg" alt="Customer nail design 9" loading="lazy" onclick="openFeedbackPhoto(this.src)" />
+    <img src="images/kuku10.jpeg" alt="Customer nail design 10" loading="lazy" onclick="openFeedbackPhoto(this.src)" />
+    <img src="images/kuku11.jpeg" alt="Customer nail design 11" loading="lazy" onclick="openFeedbackPhoto(this.src)" />
+    <img src="images/kuku12.jpeg" alt="Customer nail design 12" loading="lazy" onclick="openFeedbackPhoto(this.src)" />
+  </div>
+</div>
+<div id="feedback-lightbox" role="dialog" aria-modal="true" aria-label="Enlarged customer nail photo" onclick="closeFeedbackPhoto()">
+  <button type="button" class="close-lightbox" aria-label="Close" onclick="closeFeedbackPhoto()">&times;</button>
+  <img id="feedback-lightbox-image" src="" alt="Enlarged customer nail design" onclick="event.stopPropagation()" />
+</div>
+<script>
+function openFeedbackPhoto(src){
+  var box=document.getElementById('feedback-lightbox');
+  document.getElementById('feedback-lightbox-image').src=src;
+  box.classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeFeedbackPhoto(){
+  var box=document.getElementById('feedback-lightbox');
+  box.classList.remove('open');
+  document.getElementById('feedback-lightbox-image').src='';
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeFeedbackPhoto();}});
+</script>
 <div id="feedbackform">
 <div class="section-heading">
 <p class="eyebrow">CUSTOMER COMMENTS</p>
@@ -61,7 +100,7 @@
 <form action="#" method="post">
 <div class="form-group"><label for="fullname">Name</label><input type="text" id="fullname" name="fullname" size="40" required="required" /></div>
 <div class="form-group"><label for="email">Email Address</label><input type="email" id="email" name="email" size="40" /></div>
-<div class="form-group"><label for="service">Service Experienced</label><select id="service" name="service"><option value="">Select a service</option><option value="manicure">Manicure &amp; Henna</option><option value="pedicure">Pedicure &amp; Foot Spa</option><option value="extensions">Nail Enhancements &amp; Extensions</option><option value="nailart">Nail Art Enquiry</option><option value="removals">Nail Removals</option><option value="other">Other</option></select></div>
+<div class="form-group"><label for="service">Service Experienced</label><select id="service" name="service"><option value="">Select a service</option><option value="manicure">Manicure</option><option value="pedicure">Pedicure</option><option value="nailart">Nail Art</option><option value="other">Other</option></select></div>
 <div class="form-group"><label for="rating">Overall Experience</label><select id="rating" name="rating" required="required"><option value="">Select your rating</option><option value="excellent">Excellent</option><option value="verygood">Very Good</option><option value="good">Good</option><option value="average">Average</option><option value="poor">Needs Improvement</option></select></div>
 <div class="form-group"><label for="experience">How was your experience?</label><textarea id="experience" name="experience" rows="5" cols="40" required="required"></textarea></div>
 <div class="form-buttons"><input type="submit" value="SUBMIT FEEDBACK" class="button" /><input type="reset" value="CLEAR FORM" class="button" /></div>
@@ -72,7 +111,7 @@
 <div class="footer-main">
 <div class="footer-brand"><a class="footer-signature" href="index.html"><img class="footer-outline-logo" src="images/kukulove-outline.png" alt="KukuLove Nail Spa" /></a><p>Love at Every Touch.</p></div>
 <div class="footer-column"><h3>EXPLORE</h3><a href="about.html">About Us</a><a href="gallery.html">Gallery</a><a href="feedback.html">Reviews &amp; Feedback</a></div>
-<div class="footer-column"><h3>SERVICES</h3><a href="manicure.html">Manicure &amp; Henna</a><a href="pedicure.html">Pedicure &amp; Foot Spa</a><a href="extensions.html">Nail Enhancements &amp; Extensions</a><a href="nailart.html">Nail Art</a><a href="removals.html">Nail Removals</a></div>
+<div class="footer-column"><h3>SERVICES</h3><a href="manicure.html">Manicure</a><a href="pedicure.html">Pedicure &amp; Nail Spa</a><a href="extensions.html">Gel Extensions</a><a href="nailart.html">Nail Art</a></div>
 <div class="footer-column"><h3>FOLLOW US</h3><a href="https://www.instagram.com/kukulovemalaysia/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@kukulove.malaysia" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/p/KukuLove-Nail-Spa-61581637905682/" target="_blank" rel="noopener">Facebook</a></div>
 </div>
 <div class="footer-bottom">
