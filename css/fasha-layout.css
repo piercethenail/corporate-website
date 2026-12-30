@@ -1,0 +1,158 @@
+/* Fashahah's service pages and FAQ. Scoped to preserve the shared website. */
+.fasha-page { --fasha-ink: #684a4c; --fasha-border: #dfcec8; --fasha-tint: #efe4df; }
+.fasha-page .page-content,
+.fasha-page #faqcontent {
+    box-sizing: border-box;
+    width: calc(100% - 64px);
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 64px 0 76px;
+}
+.fasha-page .page-content > h2,
+.fasha-page .page-content > .eyebrow,
+.fasha-page .page-content > p,
+.fasha-page .fasha-section > h2,
+.fasha-page .fasha-section > p { text-align: center; }
+.fasha-page .page-content > p,
+.fasha-page .fasha-section > p { max-width: 750px; margin: 0 auto 22px; }
+.fasha-page .page-content h2,
+.fasha-page #faqcontent h2 {
+    font-size: clamp(27px, 3vw, 38px);
+    font-weight: 400;
+    color: var(--fasha-ink);
+    line-height: 1.2;
+    margin: 0 0 19px;
+}
+.fasha-page .fasha-section { margin: 54px 0 0; padding: 45px 0 0; border-top: 1px solid var(--fasha-border); }
+.fasha-page .fasha-section > h2 { margin-bottom: 24px; }
+.fasha-page .fasha-intro-actions, .fasha-page .fasha-cta {
+    display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px;
+    text-align: center;
+}
+.fasha-page .fasha-intro-actions { margin: 28px auto 0; }
+.fasha-page .fasha-cta {
+    display: block; margin-top: 54px; padding: 36px 24px;
+    background: var(--fasha-tint); border: 1px solid var(--fasha-border); border-radius: 14px;
+}
+.fasha-page .fasha-cta p { margin: 0 auto 20px; max-width: 580px; }
+.fasha-page .fasha-outline {
+    display: inline-block; padding: 13px 24px; font-size: 11px; letter-spacing: 1px;
+    font-weight: 700; color: var(--fasha-ink); border: 1px solid var(--fasha-ink);
+    text-decoration: none; text-transform: uppercase;
+}
+.fasha-page .fasha-outline:hover { background: var(--fasha-tint); }
+.fasha-page .manicure-grid, .fasha-page .pedicure-grid,
+.fasha-page .extension-grid, .fasha-page .shape-grid, .fasha-page .recommend-grid {
+    display: flex; justify-content: center; align-items: stretch;
+    flex-wrap: wrap; gap: 22px; margin: 26px auto 0; 
+}
+.fasha-page .manicure-card, .fasha-page .pedicure-card,
+.fasha-page .extension-card, .fasha-page .shape-card, .fasha-page .recommend-card {
+    box-sizing: border-box;
+    flex: 0 1 calc((100% - 44px) / 3);
+    min-width: 0; max-width: 343px;
+    background: #fffdfb; border: 1px solid var(--fasha-border);
+    border-radius: 12px; overflow: hidden;
+    box-shadow: 0 4px 14px rgba(104, 74, 76, .045);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+.fasha-page .extension-card, .fasha-page .recommend-card {
+    flex-basis: calc((100% - 66px) / 4);
+    max-width: 260px;
+}
+.fasha-page .shape-card { max-width: 343px; }
+.fasha-page .manicure-card:hover, .fasha-page .pedicure-card:hover,
+.fasha-page .extension-card:hover, .fasha-page .shape-card:hover,
+.fasha-page .recommend-card:hover { transform: translateY(-3px); box-shadow: 0 8px 22px rgba(104,74,76,.10); }
+.fasha-page .manicure-card img, .fasha-page .pedicure-card img,
+.fasha-page .extension-card img, .fasha-page .shape-card img {
+    box-sizing: border-box; display: block; width: 100%; aspect-ratio: 4 / 3;
+    height: auto; object-fit: cover; background: #e9dad4;
+}
+.fasha-page .manicure-card > div, .fasha-page .pedicure-card > div,
+.fasha-page .extension-card > div, .fasha-page .shape-card > div,
+.fasha-page .recommend-card > div { padding: 20px; text-align: center; }
+.fasha-page .manicure-card h3, .fasha-page .pedicure-card h3,
+.fasha-page .extension-card h3, .fasha-page .shape-card h3,
+.fasha-page .recommend-card h3 { margin: 0 0 11px; font-size: 21px; line-height: 1.25; }
+.fasha-page .manicure-card p, .fasha-page .pedicure-card p,
+.fasha-page .extension-card p, .fasha-page .shape-card p,
+.fasha-page .recommend-card p { margin: 0; font-size: 14px; line-height: 1.7; }
+.fasha-page .recommend-card { border-top: 3px solid #b98982; padding: 0; }
+.fasha-page .page-content .process-list,
+.fasha-page .page-content .benefit-list,
+.fasha-page .page-content .care-list {
+    box-sizing: border-box; display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 13px; margin: 24px auto 0; padding: 0; list-style: none; text-align: left;
+}
+.fasha-page .process-list { counter-reset: fasha-step; }
+.fasha-page .process-list li, .fasha-page .benefit-list li, .fasha-page .care-list li {
+    position: relative; margin: 0; padding: 17px 18px 17px 48px;
+    border: 1px solid var(--fasha-border); background: #fffdfb;
+    border-radius: 8px; line-height: 1.7; font-size: 14px;
+}
+.fasha-page .process-list li { counter-increment: fasha-step; }
+.fasha-page .process-list li::before, .fasha-page .benefit-list li::before, .fasha-page .care-list li::before {
+    position: absolute; left: 15px; top: 17px; width: 24px; height: 24px; line-height: 24px;
+    border-radius: 50%; background: var(--fasha-tint); text-align: center; color: var(--fasha-ink); font-weight: 700;
+}
+.fasha-page .process-list li::before { content: counter(fasha-step); }
+.fasha-page .benefit-list li::before, .fasha-page .care-list li::before { content: "\2713"; }
+.fasha-page .fasha-pricing { scroll-margin-top: 25px; }
+.fasha-page .price-row {
+    display: grid; grid-template-columns: minmax(0,1fr) minmax(180px, 240px);
+    align-items: center; gap: 30px; margin: 18px auto; padding: 26px;
+    box-sizing: border-box; background: #fffdfb; border: 1px solid var(--fasha-border); border-radius: 12px;
+}
+.fasha-page .price-table { min-width: 0; }
+.fasha-page .price-table h3 { margin: 0 0 17px; text-align: center; font-size: 25px; }
+.fasha-page .price-table .schedule-table { margin: 0; width: 100%; }
+.fasha-page .price-table .schedule-table th, .fasha-page .price-table .schedule-table td {
+    padding: 12px 13px; overflow-wrap: break-word; vertical-align: middle;
+}
+.fasha-page .price-table .schedule-table th:not(:first-child),
+.fasha-page .price-table .schedule-table td:not(:first-child) { text-align: center; }
+.fasha-page .price-photo { margin: 0 auto; width: 100%; text-align: center; }
+.fasha-page .price-photo a { display: inline-block; color: var(--fasha-ink); text-decoration: none; }
+.fasha-page .price-photo img {
+    display: block; height: 240px; width: 100%; max-width: 190px;
+    margin: 0 auto 10px; object-fit: contain; background: #f6f0eb; border: 1px solid var(--fasha-border); border-radius: 7px;
+}
+.fasha-page .price-photo span { font-size: 12px; text-decoration: underline; text-underline-offset: 4px; }
+.fasha-page .price-photo a:hover img { box-shadow: 0 4px 18px rgba(104,74,76,.18); }
+.fasha-page .fasha-pricing > p { margin-top: 20px; }
+.fasha-page #faqcontent { max-width: 900px; }
+.fasha-page #faqcontent .section-heading { padding: 0 0 14px; }
+.fasha-page .faq-container { max-width: none; padding: 0; margin: 0 auto; }
+.fasha-page .fasha-faq-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 14px auto 40px; }
+.fasha-page .fasha-faq-nav a { padding: 10px 17px; color: var(--fasha-ink); text-decoration: none; border: 1px solid var(--fasha-border); border-radius: 30px; background: #fffdfb; }
+.fasha-page .fasha-faq-nav a:hover { background: var(--fasha-tint); }
+.fasha-page .faq-category { margin: 42px auto; scroll-margin-top: 30px; }
+.fasha-page .faq-category h2 { text-align: center; margin-bottom: 18px; }
+.fasha-page .faq-container .faq-item { padding: 0; margin: 10px 0; border: 1px solid var(--fasha-border); border-radius: 8px; background: #fffdfb; overflow: hidden; }
+.fasha-page .faq-item summary { cursor: pointer; list-style: none; position: relative; padding: 18px 52px 18px 20px; font-weight: 700; color: var(--fasha-ink); text-align: left; }
+.fasha-page .faq-item summary::-webkit-details-marker { display: none; }
+.fasha-page .faq-item summary::after { content: "+"; position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font-size: 24px; font-weight: 400; }
+.fasha-page .faq-item[open] summary::after { content: "−"; }
+.fasha-page .faq-item[open] summary { border-bottom: 1px solid var(--fasha-border); background: var(--fasha-tint); }
+.fasha-page .faq-answer { padding: 17px 20px; text-align: left; }
+.fasha-page .faq-answer p { margin: 0; line-height: 1.8; }
+.fasha-page a:focus-visible, .fasha-page summary:focus-visible { outline: 2px solid #9c6868; outline-offset: 3px; }
+@media (max-width: 900px) {
+    .fasha-page .manicure-card, .fasha-page .pedicure-card, .fasha-page .extension-card,
+    .fasha-page .shape-card, .fasha-page .recommend-card { flex-basis: calc((100% - 22px) / 2); max-width: 343px; }
+    .fasha-page .price-row { gap: 20px; padding: 20px; grid-template-columns: minmax(0,1fr) 160px; }
+}
+@media (max-width: 600px) {
+    .fasha-page .page-content, .fasha-page #faqcontent { width: calc(100% - 32px); padding: 42px 0; }
+    .fasha-page .fasha-section { margin-top: 38px; padding-top: 32px; }
+    .fasha-page .manicure-card, .fasha-page .pedicure-card, .fasha-page .extension-card,
+    .fasha-page .shape-card, .fasha-page .recommend-card { flex-basis: 100%; max-width: 400px; }
+    .fasha-page .page-content .process-list, .fasha-page .page-content .benefit-list,
+    .fasha-page .page-content .care-list { grid-template-columns: 1fr; }
+    .fasha-page .price-row { grid-template-columns: minmax(0,1fr); gap: 18px; padding: 14px; }
+    .fasha-page .price-table .schedule-table td, .fasha-page .price-table .schedule-table th { padding: 9px 6px; font-size: 12px; }
+    .fasha-page .price-photo img { height: 200px; }
+    .fasha-page .faq-item summary { padding: 15px 42px 15px 15px; }
+    .fasha-page .faq-answer { padding: 14px 15px; }
+}

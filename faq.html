@@ -8,51 +8,11 @@
 <meta name="keywords" content="KukuLove Nail Spa, FAQ, questions" />
 <meta name="author" content="KukuLove Nail Spa" />
 <link rel="stylesheet" type="text/css" href="css/style.css" />
-<style type="text/css">
-/* FAQ page additions */
-#faqcontent { padding: 55px 6%; }
-.faq-category { margin: 35px 0; }
-.faq-category h2 { margin-bottom: 18px; }
-.faq-container { max-width: 1000px; margin: 0 auto; }
-.faq-item {
-    margin: 12px 0;
-    border: 1px solid #e8dfe2;
-    border-radius: 10px;
-    background: #fff;
-    overflow: hidden;
-}
-.faq-item summary {
-    cursor: pointer;
-    list-style: none;
-    position: relative;
-    padding: 18px 52px 18px 20px;
-    font-weight: bold;
-    color: #49363e;
-}
-.faq-item summary::-webkit-details-marker { display: none; }
-.faq-item summary:after {
-    content: "+";
-    position: absolute;
-    right: 20px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 24px;
-    font-weight: normal;
-}
-.faq-item[open] summary:after { content: "−"; }
-.faq-item[open] summary { border-bottom: 1px solid #eee5e8; }
-.faq-answer { padding: 16px 20px 18px; }
-.faq-answer p { margin: 0; line-height: 1.7; }
-.faq-contact { text-align: center; margin: 45px auto 10px; }
-.faq-contact p { margin-bottom: 18px; }
-@media screen and (max-width: 600px) {
-    #faqcontent { padding: 35px 5%; }
-    .faq-item summary { padding: 15px 44px 15px 15px; }
-    .faq-answer { padding: 14px 15px 16px; }
-}
-</style>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="stylesheet" type="text/css" href="css/fasha-layout.css" />
 </head>
-<body>
+<body class="fasha-page">
 <div id="wrapper">
 <div id="header">
 <div id="logo"><a href="index.html"><img class="header-outline-logo" src="images/kukulove-outline.png" alt="KukuLove Nail Spa" /></a></div>
@@ -87,8 +47,9 @@
 <p>Choose a question to read the answer. Click it again to close.</p>
 </div>
 
+<div class="fasha-faq-nav"><a href="#faq-general">General Information</a><a href="#faq-services">Services</a><a href="#faq-appointments">Appointments</a><a href="#faq-care">Nail Care</a></div>
 <div class="faq-container">
-<div class="faq-category">
+<div class="faq-category" id="faq-general">
 <h2>General Information</h2>
 <details class="faq-item">
 <summary>1. Where is KukuLove Nail Spa located?</summary>
@@ -108,7 +69,7 @@
 </details>
 </div>
 
-<div class="faq-category">
+<div class="faq-category" id="faq-services">
 <h2>Services</h2>
 <details class="faq-item">
 <summary>5. What is the difference between regular polish and gel polish?</summary>
@@ -144,7 +105,7 @@
 </details>
 </div>
 
-<div class="faq-category">
+<div class="faq-category" id="faq-appointments">
 <h2>Appointments</h2>
 <details class="faq-item">
 <summary>13. Do I need to make an appointment before visiting?</summary>
@@ -172,7 +133,7 @@
 </details>
 </div>
 
-<div class="faq-category">
+<div class="faq-category" id="faq-care">
 <h2>Nail Care</h2>
 <details class="faq-item">
 <summary>19. How can I take care of my nails after treatment?</summary>
@@ -196,7 +157,7 @@
 </details>
 </div>
 
-<div class="faq-contact">
+<div class="faq-contact fasha-cta">
 <h2>Still Have Questions?</h2>
 <p>Contact KukuLove Nail Spa for further enquiries about services or appointments.</p>
 <a href="contact.html" class="button">CONTACT US</a>

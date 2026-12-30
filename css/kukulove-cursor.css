@@ -1,0 +1,22 @@
+/* KukuLove custom desktop cursor */
+@media (hover: hover) and (pointer: fine) {
+    html, body, body * {
+        cursor: url("../images/kukulove-cursor.png") 1 1, auto !important;
+    }
+    a, a *, button, button *, summary, summary *,
+    [role="button"], [role="button"] *,
+    label[for], select, input[type="button"],
+    input[type="submit"], input[type="reset"],
+    input[type="checkbox"], input[type="radio"] {
+        cursor: url("../images/kukulove-cursor.png") 1 1, pointer !important;
+    }
+    textarea, input:not([type]), input[type="text"],
+    input[type="email"], input[type="tel"], input[type="password"],
+    input[type="search"], input[type="url"], input[type="number"],
+    [contenteditable="true"] {
+        cursor: text !important;
+    }
+    :disabled, [aria-disabled="true"] {
+        cursor: not-allowed !important;
+    }
+}
