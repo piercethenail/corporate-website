@@ -1,22 +1,32 @@
-/* KukuLove custom desktop cursor */
+/* Custom cursor for desktop mice, with ordinary interactive cursors. */
 @media (hover: hover) and (pointer: fine) {
-    html, body, body * {
-        cursor: url("../images/kukulove-cursor.png") 1 1, auto !important;
+    html, body {
+        cursor: url("../images/kukulove-cursor-rounded.png") 1 1,
+                url("../images/kukulove-cursor-rounded-small.png") 1 1, auto;
     }
-    a, a *, button, button *, summary, summary *,
-    [role="button"], [role="button"] *,
-    label[for], select, input[type="button"],
-    input[type="submit"], input[type="reset"],
-    input[type="checkbox"], input[type="radio"] {
-        cursor: url("../images/kukulove-cursor.png") 1 1, pointer !important;
+
+    /* Normal hand on links, buttons and clickable photos in page content. */
+    body :is(a[href], a[href] *, button, button *, summary, summary *,
+        [role="button"], [role="button"] *, label[for], select,
+        input[type="button"], input[type="submit"], input[type="reset"],
+        input[type="checkbox"], input[type="radio"]) {
+        cursor: pointer !important;
     }
-    textarea, input:not([type]), input[type="text"],
-    input[type="email"], input[type="tel"], input[type="password"],
-    input[type="search"], input[type="url"], input[type="number"],
-    [contenteditable="true"] {
+
+    /* Keep the KukuLove cursor in the announcement and top navigation. */
+    body :is(.kl-announcement, #header, #navigation),
+    body :is(.kl-announcement, #header, #navigation) * {
+        cursor: url("../images/kukulove-cursor-rounded.png") 1 1,
+                url("../images/kukulove-cursor-rounded-small.png") 1 1, auto !important;
+    }
+
+    body :is(textarea, input:not([type]), input[type="text"], input[type="email"],
+        input[type="tel"], input[type="password"], input[type="search"],
+        input[type="url"], input[type="number"], [contenteditable="true"]) {
         cursor: text !important;
     }
-    :disabled, [aria-disabled="true"] {
+
+    body :is(:disabled, [aria-disabled="true"]) {
         cursor: not-allowed !important;
     }
 }

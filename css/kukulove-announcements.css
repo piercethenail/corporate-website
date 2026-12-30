@@ -1,0 +1,61 @@
+/* Shared KukuLove announcement strip across every page. */
+#wrapper > .kl-announcement {
+    box-sizing: border-box;
+    width: 100%;
+    overflow: hidden;
+    background: #4d393d;
+    color: #fff4e8;
+    border-bottom: 1px solid #b99081;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+.kl-announcement-track {
+    display: flex;
+    width: max-content;
+    animation: kl-announcement-scroll 29s linear infinite;
+    will-change: transform;
+}
+.kl-announcement-copy {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    flex: 0 0 auto;
+    min-width: 100vw;
+    box-sizing: border-box;
+    white-space: nowrap;
+    gap: 40px;
+    padding: 11px 20px;
+}
+.kl-announcement-copy .kl-announcement-divider {
+    color: #e3b9a5;
+    font-size: 12px;
+    letter-spacing: 0;
+}
+@keyframes kl-announcement-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+.kl-announcement:hover .kl-announcement-track,
+.kl-announcement:focus .kl-announcement-track,
+.kl-announcement:focus-within .kl-announcement-track {
+    animation-play-state: paused;
+}
+.kl-announcement:focus-visible {
+    outline: 2px solid #e3b9a5;
+    outline-offset: -3px;
+}
+#gallery-promo-toggle.kl-legacy-hook { display: none !important; }
+@media (max-width: 600px) {
+    .kl-announcement-copy { gap: 26px; padding: 10px 13px; }
+    #wrapper > .kl-announcement { font-size: 10px; letter-spacing: 1.1px; }
+    .kl-announcement-track { animation-duration: 24s; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .kl-announcement-track { animation: none; width: 100%; will-change: auto; }
+    .kl-announcement-copy { min-width: 0; width: 100%; flex-wrap: wrap; gap: 8px 15px; white-space: normal; text-align: center; }
+    .kl-announcement-copy[aria-hidden="true"] { display: none; }
+}
